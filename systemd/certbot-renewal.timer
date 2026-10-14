@@ -1,0 +1,12 @@
+[Unit]
+Description=Timer for Certbot SSL Certificate Renewal
+Requires=certbot-renewal.service
+
+[Timer]
+# Run twice daily (randomized within the hour)
+OnCalendar=*-*-* 00,12:00:00
+RandomizedDelaySec=3600
+Persistent=true
+
+[Install]
+WantedBy=timers.target
